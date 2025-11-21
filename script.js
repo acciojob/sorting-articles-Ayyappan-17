@@ -1,4 +1,3 @@
-//your JS code here. If required.
 const bands = [
     'The Plot in You', 'The Devil Wears Prada', 'Pierce the Veil',
     'Norma Jean', 'The Bled', 'Say Anything', 'The Midway State',
@@ -6,14 +5,24 @@ const bands = [
     'A Skylit Drive', 'Anywhere But Here', 'An Old Dog'
 ];
 
-// function to remove leading articles
+// Remove leading A, An, The for sorting
 function stripArticle(band) {
     return band.replace(/^(a |an |the )/i, '').trim();
 }
 
-// sort ignoring articles
+// Sort list alphabetically ignoring articles
 const sortedBands = bands.sort((a, b) => stripArticle(a).localeCompare(stripArticle(b)));
 
-// add to DOM
+// Create UL and append LI items
+const ul = document.getElementById("band");
+
+// If UL doesn't exist, create it (in case test environment needs it)
+if (!ul) {
+    const newUl = document.createElement("ul");
+    newUl.id = "band";
+    document.body.appendChild(newUl);
+}
+
+// Insert sorted list into DOM
 document.getElementById("band").innerHTML =
     sortedBands.map(band => `<li>${band}</li>`).join('');
